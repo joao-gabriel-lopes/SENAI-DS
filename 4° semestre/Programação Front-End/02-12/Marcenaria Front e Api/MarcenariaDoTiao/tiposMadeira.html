@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tipos de Madeira</title>
+
+    <link rel="stylesheet" href="global.css">
+
+    <script src="tiposMadeira.js"></script>
+</head>
+<body>
+    <main>
+        <h1>Cadastro de Tipos de Madeira</h1>
+
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome">
+        
+        <label for="precoVolume">Preço por Volume:</label>
+        <input type="number" id="precoVolume" name="precoVolume">
+        
+        <label for="descricao">Descrição:</label>
+        <textarea id="descricao" name="descricao"></textarea>
+        <button onclick="Post()">Salvar</button>
+    </main>
+</body>
+</html>

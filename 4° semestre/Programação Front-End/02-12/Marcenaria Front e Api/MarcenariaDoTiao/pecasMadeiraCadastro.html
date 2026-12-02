@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="global.css">
+
+    <script src="pecasMadeira.js" defer></script>
+
+    <title>Peças de Madeira</title>
+</head>
+<body>
+    <main>
+        <h1>Cadastro de Peças de Madeira</h1>
+
+        <label for="nome">Nome:</label>
+        <input type="text" id="nome" name="nome">
+        
+        <label for="tiposMadeira">Tipo de Madeira: </label>
+
+        <select name="tiposMadeira" id="tiposMadeira">            
+
+        </select>
+
+        <label for="altura">Altura:</label>
+        <input type="number" id="altura" name="altura">
+
+        <label for="comprimento">Comprimento:</label>
+        <input type="number" id="comprimento" name="comprimento">
+
+        <label for="espessura">Espessura:</label>
+        <input type="number" id="espessura" name="espessura">
+        
+        <button onclick="Post()">Salvar</button>
+    </main>    
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="global.css">
+    <title>Pesquisa de Peças de Madeira</title>
+</head>
+
+<body>
+
+    <main>
+        <label for="termo">Tipo ou nome da peça: </label>
+        <div style="display: flex; gap: 5px;">
+            <input style="width: 100%;" type="text" name="termo" id="termo">
+            <button onclick="Pesquisar()">🔎</button>
+        </div>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Tipo</th>
+                    <th>Nome</th>
+                    <th>Altura</th>
+                    <th>Comprimento</th>
+                    <th>Espessura</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+
+            <tbody id="resultado">
+
+
+            </tbody>
+
+        </table>
+    </main>
+
+</body>
+
+<script src="pecasMadeira.js"></script>
+
+</html>
