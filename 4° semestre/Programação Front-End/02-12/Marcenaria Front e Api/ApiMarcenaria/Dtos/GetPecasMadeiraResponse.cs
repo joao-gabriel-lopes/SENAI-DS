@@ -2,6 +2,7 @@
 
 public record GetPecasMadeiraResponse
 {
+    public Guid? Id { get; set; }
     public string? Tipo { get; set; }
     public string? Nome { get; set; }
     public decimal? Altura { get; set; }

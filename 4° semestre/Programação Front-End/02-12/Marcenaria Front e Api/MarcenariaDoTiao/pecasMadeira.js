@@ -29,13 +29,13 @@ async function Pesquisar() {
     let linhas = "";
 
     jsonResposta.forEach(e => {
-        linhas += "<tr>";
+        linhas += `<tr>`;
         linhas += "<td>" + e.tipo + "</td>";
         linhas += "<td>" + e.nome + "</td>";
         linhas += "<td>" + e.altura + "</td>";
         linhas += "<td>" + e.comprimento + "</td>";
         linhas += "<td>" + e.espessura + "</td>";
-        linhas += "<td>" + "<button onclick=''>📝</button> <button onclick='Delete()'>🗑️</button>" + "</td>";
+        linhas += "<td>" + `<button onclick="">📝</button> <button onclick="Delete('${e.id}')">🗑️</button>` + "</td>";
         linhas += "</tr>";
     });
 
@@ -60,20 +60,10 @@ async function Post() {
     });
 }
 
-async function Delete() {
-    //Criar o json da requisição
-    const json = {
-        nome: document.getElementById("nome").value,
-        altura: Number(document.getElementById("altura").value),
-        comprimento: Number(document.getElementById("comprimento").value),
-        espessura: Number(document.getElementById("espessura").value),
-        tipoMadeiraId: document.getElementById('tiposMadeira').value
-    }
-
+async function Delete(id) {
     //Realizar a requisição
-    await fetch('http://localhost:5195/api/pecaMadeira', {
+    await fetch(`http://localhost:5195/api/pecaMadeira/${id}`, {
         headers: { "Content-Type": "application/json" },
-        method: 'POST',
-        body: JSON.stringify(json),
+        method: 'DELETE',
     });
 }

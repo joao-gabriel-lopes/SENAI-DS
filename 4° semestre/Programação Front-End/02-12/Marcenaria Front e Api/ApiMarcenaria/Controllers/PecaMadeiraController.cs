@@ -1,7 +1,9 @@
 ﻿using ApiMarcenaria.Dtos;
 using ApiMarcenaria.Models;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
+using Microsoft.Identity.Client.NativeInterop;
 using System.Data;
 using System.Reflection.PortableExecutable;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -10,9 +12,9 @@ namespace ApiMarcenaria.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
-public class PecaMadeiraController
+public class PecaMadeiraController : ControllerBase
 {
-    private readonly string _connectionString = 
+    private readonly string _connectionString =
         "Data Source = (localdb)\\MSSQLLocalDB;" +
         "Initial Catalog=MARCENARIABD;" +
         "Integrated Security=True;";
@@ -31,6 +33,7 @@ public class PecaMadeiraController
             comando.Connection = conexao;
             comando.CommandText =
                 " SELECT " +
+                "   PECA.Id, " +
                 "   TIPO.Nome AS Tipo, " +
                 "   PECA.Nome, " +
                 "   PECA.Altura, " +
@@ -44,7 +47,7 @@ public class PecaMadeiraController
                 " WHERE " +
                 "   PECA.Nome LIKE @TERMO" +
                 "   OR TIPO.Nome LIKE @TERMO";
-            
+
             comando.Parameters.AddWithValue("@TERMO", termo);
             using SqlDataReader dados = await comando.ExecuteReaderAsync();
 
@@ -52,11 +55,12 @@ public class PecaMadeiraController
             while (dados.Read())
             {
                 GetPecasMadeiraResponse peca = new();
-                peca.Tipo = dados.GetString(0);
-                peca.Nome = dados.GetString(1);
-                peca.Altura = dados.GetDecimal(2);
-                peca.Comprimento = dados.GetDecimal(3);
-                peca.Espessura = dados.GetDecimal(4);
+                peca.Id = dados.GetGuid(0);
+                peca.Tipo = dados.GetString(1);
+                peca.Nome = dados.GetString(2);
+                peca.Altura = dados.GetDecimal(3);
+                peca.Comprimento = dados.GetDecimal(4);
+                peca.Espessura = dados.GetDecimal(5);
                 resposta.Add(peca);
             }
 
@@ -74,7 +78,7 @@ public class PecaMadeiraController
     {
         using SqlConnection conexao = new();
         conexao.ConnectionString = _connectionString;
-        conexao.Open(); 
+        conexao.Open();
         try
         {
             using SqlCommand comando = new();
@@ -89,7 +93,7 @@ public class PecaMadeiraController
             comando.Parameters.AddWithValue("@P4", pecaMadeira.Comprimento);
             comando.Parameters.AddWithValue("@P5", pecaMadeira.Espessura);
             comando.Parameters.AddWithValue("@P6", pecaMadeira.TipoMadeiraId);
-            
+
             await comando.ExecuteNonQueryAsync();
 
             return pecaMadeira;
@@ -97,6 +101,32 @@ public class PecaMadeiraController
         finally
         {
             conexao.Close();
-        }           
+        }
     }
+
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> DeletePecaMadeira(System.Guid? id)
+    {
+        using SqlConnection conexao = new();
+        conexao.ConnectionString = _connectionString;
+        conexao.Open();
+        try
+        {
+            using SqlCommand comando = new();
+            comando.Connection = conexao;
+            comando.CommandText =
+                " DELETE FROM PECAMADEIRA WHERE ID = @P1";
+
+            comando.Parameters.AddWithValue("@P1", id);
+
+            await comando.ExecuteNonQueryAsync();
+
+            return NoContent();
+        }
+        finally
+        {
+            conexao.Close();
+        }
+    }
+
 }
