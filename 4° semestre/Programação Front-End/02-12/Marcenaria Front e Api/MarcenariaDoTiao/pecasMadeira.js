@@ -1,4 +1,14 @@
-CarregarTiposMadeira();
+InicializarCadastro();
+
+async function InicializarCadastro() {
+    await CarregarTiposMadeira();
+
+    const id = new URLSearchParams(document.location.search).get("id");
+    if (id) {
+        const peca = await BuscarPorId(id);
+        CarregarInformacoes(peca);
+    }
+}
 
 async function CarregarTiposMadeira() {
     const tiposMadeira = document.getElementById('tiposMadeira');
@@ -35,7 +45,7 @@ async function Pesquisar() {
         linhas += "<td>" + e.altura + "</td>";
         linhas += "<td>" + e.comprimento + "</td>";
         linhas += "<td>" + e.espessura + "</td>";
-        linhas += "<td>" + `<button onclick="">📝</button> <button onclick="Delete('${e.id}')">🗑️</button>` + "</td>";
+        linhas += "<td>" + `<button onclick="Redirecionar('${e.id}')">📝</button> <button onclick="Delete('${e.id}')">🗑️</button>` + "</td>";
         linhas += "</tr>";
     });
 
@@ -66,4 +76,24 @@ async function Delete(id) {
         headers: { "Content-Type": "application/json" },
         method: 'DELETE',
     });
+}
+
+async function BuscarPorId(id) {
+    const resposta = await fetch(`http://localhost:5195/api/pecaMadeira/${id}`);
+    if (!resposta.ok) {
+        throw new Error(`Falha ao carregar peça: ${resposta.status}`);
+    }
+    return await resposta.json();
+}
+
+function Redirecionar(id) {
+    window.location.href = `pecasMadeiraCadastro.html?id=${id}`
+}
+
+function CarregarInformacoes(peca) {
+    document.getElementById("nome").value = peca.nome
+    document.getElementById("altura").value = peca.altura
+    document.getElementById("comprimento").value = peca.comprimento
+    document.getElementById("espessura").value = peca.espessura
+    document.getElementById('tiposMadeira').value = peca.tipoId
 }

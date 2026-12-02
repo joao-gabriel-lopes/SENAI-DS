@@ -73,6 +73,58 @@ public class PecaMadeiraController : ControllerBase
         }
     }
 
+    [HttpGet("{id}")]
+    public async Task<ActionResult<GetPecasMadeiraIdResponse>> GetPecasMadeiraId(Guid id)
+    {
+        using SqlConnection conexao = new();
+        conexao.ConnectionString = _connectionString;
+        conexao.Open();
+        try
+        {
+            using SqlCommand comando = new();
+            comando.Connection = conexao;
+            comando.CommandText =
+                " SELECT " +
+                "   PECA.Id, " +
+                "   TIPO.Id AS TipoId, " +
+                "   PECA.Nome, " +
+                "   PECA.Altura, " +
+                "   PECA.Comprimento, " +
+                "   PECA.Espessura " +
+
+                " FROM PecaMadeira PECA " +
+                " JOIN TipoMadeira TIPO" +
+                " ON PECA.TipoMadeiraId = TIPO.Id " +
+
+                " WHERE PECA.Id = @ID";
+
+            comando.Parameters.AddWithValue("@ID", id);
+            using SqlDataReader dados = await comando.ExecuteReaderAsync();
+
+            if (!await dados.ReadAsync())
+            {
+                return NotFound();
+            }
+
+            GetPecasMadeiraIdResponse resposta = new();
+
+            resposta.Id = dados.GetGuid(0);
+            resposta.TipoId = dados.GetGuid(1);
+            resposta.Nome = dados.GetString(2);
+            resposta.Altura = dados.GetDecimal(3);
+            resposta.Comprimento = dados.GetDecimal(4);
+            resposta.Espessura = dados.GetDecimal(5);
+
+
+            dados.Close();
+            return resposta;
+        }
+        finally
+        {
+            conexao.Close();
+        }
+    }
+
     [HttpPost]
     public async Task<ActionResult<PecaMadeira>> PostPecaMadeira(PecaMadeira pecaMadeira)
     {
