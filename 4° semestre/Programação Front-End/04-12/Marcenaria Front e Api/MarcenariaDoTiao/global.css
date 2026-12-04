@@ -1,0 +1,47 @@
+* {
+    margin: 0px;
+    padding: 0px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+a {
+    text-decoration: none;
+    color: brown;
+}
+
+a:hover{
+    text-decoration: underline;
+    color: green;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: burlywood;
+    width: 100vw;
+    height: 100vh;
+    gap: 10px;
+}
+
+main{
+    width: 500px;
+    border-color: brown;
+    border-style: solid;
+    border-width: 1px;
+    border-radius: 10px;
+    padding: 20px;
+    background-color: beige;
+    
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+table, td, th{
+    border: 1px solid brown;
+    border-collapse: collapse;
+    padding: 5px;
+}

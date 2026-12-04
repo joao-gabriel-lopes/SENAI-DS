@@ -1,0 +1,6 @@
+@ApiMarcenaria_HostAddress = http://localhost:5195
+
+GET {{ApiMarcenaria_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
